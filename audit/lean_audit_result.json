@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "lean_root": "/content/math_work/fc_arxiv_2603_16004_perm_avoid_game_v1_work/lean_project",
+  "warm_mode": true,
+  "warm_cache_hit": false,
+  "sync_stats": {
+    "changed": 55,
+    "unchanged": 0,
+    "removed": 0
+  },
+  "targets": [],
+  "cache_get_rc": 0,
+  "lake_build_rc": 0,
+  "audit_check_rc": 0,
+  "comparator_rc": 0,
+  "forbidden_hits": [],
+  "axioms_by_theorem": {
+    "Arxiv2603_16004.reverse_strategy_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Arxiv2603_16004.second_player_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "bad_axioms": {},
+  "elapsed_seconds": 147.37
+}

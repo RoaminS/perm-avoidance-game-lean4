@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "verdict": "SOLVED_PRIMARY",
+  "primary_closed": true,
+  "closure_reason": "primary target resolved in Lean 4.36 module mode via: ['Arxiv2603_16004.reverse_strategy_wins', 'Arxiv2603_16004.second_player_wins']",
+  "recommended_action": "RUN_CHECK_SUBMISSION_READY_AND_STOP_FOR_GO",
+  "cycle": 1,
+  "cu_spent_total": 0.01,
+  "cu_budget_max": 15.0,
+  "lean_ok": true,
+  "p1_ok": true,
+  "focus_locked_target": "primary_reverse_strategy",
+  "critical_path_remaining": [],
+  "ready_for_lean": [],
+  "falsified_nodes": [],
+  "obstructions_count": 2,
+  "hypotheses_count": 2,
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Reverse Strategy and Second-Player Win in the Permutation Avoidance Game (Ulfarsson Conjecture 2.9) in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained conceptual Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files, 667 lines; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) unconditionally proving both open theorems of Henning Ulfarsson's permutation avoidance game (arXiv:2603.16004, Conjecture 2.9) via Arxiv2603_16004.reverse_strategy_wins and Arxiv2603_16004.second_player_wins over the verbatim definitions from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean). Proves that for every k >= 3 and every n >= (k + 1)^4 + 1, the reverse strategy wins from Set.univ (hence Set.univ is a P-position) by extracting a k-point monotone reservoir inside a witness cell and minimizing the retained exceptional subset over both orientations.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "permutation patterns",
+    "combinatorial games",
+    "reverse strategy",
+    "formal verification",
+    "math.CO"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "arxiv",
+      "identifier": "arXiv:2603.16004",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

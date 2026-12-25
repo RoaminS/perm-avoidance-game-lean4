@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Reverse Strategy and Second-Player Win in the Permutation Avoidance Game (Ulfarsson Conjecture 2.9) in Lean 4"
+authors:
+  - family-names: "Kocupyr"
+    given-names: "Romain"
+    orcid: "https://orcid.org/0009-0004-3798-8232"
+version: "v1.0.0"
+date-released: "2026-12-25"
+license: "Apache-2.0"
+repository-code: "https://github.com/RoaminS/perm-avoidance-game-lean4"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "permutation patterns"
+  - "combinatorial games"
+  - "reverse strategy"
+  - "Ulfarsson Conjecture 2.9"
+  - "formal verification"

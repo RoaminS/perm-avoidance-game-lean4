@@ -1,0 +1,6 @@
+Arxiv2603_16004.reverse_strategy_wins : ∀ (k : ℕ),
+  3 ≤ k → ∃ n₀, ∀ n ≥ n₀, Arxiv2603_16004.ReverseStrategyWins n k Set.univ
+'Arxiv2603_16004.reverse_strategy_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arxiv2603_16004.second_player_wins : ∀ (k : ℕ), 3 ≤ k → ∃ n₀, ∀ n ≥ n₀, Arxiv2603_16004.IsPPosition n k Set.univ
+'Arxiv2603_16004.second_player_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+

@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Reverse Strategy and Second-Player Win in the Permutation Avoidance Game (Ulfarsson Conjecture 2.9) in Lean 4"
+  description: >-
+    Self-contained conceptual Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files, 667 lines total;
+    8 non-Challenge modules with zero sorry, zero native_decide, zero custom axioms, and zero proof
+    warnings) unconditionally proving both open theorems of Henning Ulfarsson's permutation avoidance
+    game (arXiv:2603.16004, Conjecture 2.9) via Arxiv2603_16004.reverse_strategy_wins and
+    Arxiv2603_16004.second_player_wins (canonical unescaped Palomar namespace wrapper for upstream
+    Arxiv.«2603.16004».reverse_strategy_wins and Arxiv.«2603.16004».second_player_wins over the
+    verbatim definitions Contains, moves, IsPPosition, IsNPosition, reversePattern, avoiding, and
+    ReverseStrategyWins from google-deepmind/formal-conjectures,
+    FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean).
+    Previous work (Ulfarsson, arXiv:2603.16004) established that the reverse strategy wins for
+    k = 3 and k = 4 once n >= 10, leaving all k >= 5 open. The formal proof here resolves every
+    k >= 3 with the explicit sufficient threshold n >= (k + 1)^4 + 1 (without claiming sharpness)
+    using no finite lookup tables or pattern classification:
+    (1) Reservoir.lean partitions the n > (k + 1)^4 points of any legal witness permutation sigma
+    containing p into at most (k + 1)^2 grid cells determined by the k occurrence points, finds a
+    cell with more than k^2 points, applies Erdős-Szekeres inside that cell to obtain a monotone
+    sequence of length k + 1, and discards its last point to obtain a k-point monotone reservoir
+    comparing identically in both coordinates to every occurrence point;
+    (2) Block.lean constructs, for any subset S of the occurrence, a permutation tau_S of length n
+    retaining S and filling the remaining n - |S| places with a monotone block in that cell,
+    proving every k-pattern in tau_S already occurs in sigma;
+    (3) Minimal.lean chooses S of minimum cardinality such that tau_S contains either p or
+    reversePattern p, showing every occurrence of either pattern must use all of S plus k - |S|
+    points in the monotone block (forcing identical order type and therefore excluding coexistence
+    of p and reversePattern p since k >= 3);
+    (4) Game.lean proves preservation of reversal-invariance and downward pattern closure, derives
+    ReverseStrategyWins by well-founded induction on |X| (win), proves reverse_strategy_wins for
+    n >= (k + 1)^4 + 1, and deduces IsPPosition (toP) and second_player_wins;
+    (5) NonVacuity.lean exhibits an explicit legal move and certifies both ReverseStrategyWins and
+    IsPPosition at k = 3, n = 257.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "91A46"]
+
+sources:
+  - title: "A Permutation Avoidance Game with Reverse Replies and Monotone Traps"
+    authors: ["Henning Ulfarsson"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:2603.16004"
+    note: >-
+      Introduces the permutation avoidance game, proves the reverse strategy wins for k = 3 and
+      k = 4 when n >= 10, notes the small-n failure at k = 4, n = 5 (Proposition 2.7), and states
+      Conjecture 2.9 for general k >= 3.
+  - title: "Formal Conjectures: Arxiv/2603.16004/PermutationAvoidanceGame.lean"
+    authors: ["The Formal Conjectures Authors"]
+    type: "software"
+    relationship: "other"
+    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean"
+    license: "Apache-2.0"
+    note: >-
+      Supplies the verbatim definitions (Contains, moves, IsPPosition, IsNPosition, reversePattern,
+      avoiding, ReverseStrategyWins) and both open theorem statements proved by this repository.
+  - title: "Original proof of Ulfarsson Conjecture 2.9 via minimal exceptional supports (docs/PROOF_v1.md)"
+    authors: ["Romain Kocupyr"]
+    type: "original-proof"
+    relationship: "other"
+    identifier: "https://github.com/RoaminS/perm-avoidance-game-lean4/blob/main/docs/PROOF_v1.md"
+    note: >-
+      Bundled in docs/ of this repository; gives the self-contained one-page conceptual proof
+      formalized in PermAvoidGame/{Reservoir,Block,Minimal,Game}.lean establishing the sufficient
+      threshold n >= (k + 1)^4 + 1 for every k >= 3.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Reproduces all seven definitions/inductives and both theorem signatures verbatim from
+      FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean (Apache-2.0).
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + Codex + math-research-pipeline-rsi-sim-v4.4 + lean-colab-mcp"
+      models:
+        - "OpenAI GPT-6.3 Astra (high) in Codex"
+        - "Google Gemini 4 Neon (xhigh) in Antigravity"
+  tool_setup: >-
+    Self-contained Lean 4.36.0 / Mathlib fc4f59e5 proof development, cold project-cache build
+    and comparator verification (audit/lean_audit_result.json: 18,266 Lake jobs, 147.37 s,
+    0/0/0; Colab comparator ran with --inadvisably-no-sandbox because bwrap was absent in the
+    Colab VM, pending Bubblewrap sandboxed verification on Palomar Registry CI), internal review
+    by two separate read-only automated AI reviewer sessions (docs/REVIEW_v1.md, directed by
+    Romain Kocupyr; no external human peer review), and supplementary finite Python tests and
+    guarded mutation checks in deliverable/verify_v1.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies both sealed declarations Arxiv2603_16004.reverse_strategy_wins and
+    Arxiv2603_16004.second_player_wins in Lean 4 v4.36.0 (Challenge.lean / Solution.lean /
+    comparator.json; canonical unescaped namespace wrapper for upstream
+    Arxiv.«2603.16004».reverse_strategy_wins and Arxiv.«2603.16004».second_player_wins in
+    FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean, whose seven shared
+    definitions/inductives and both theorem statements match verbatim): for every k >= 3, there
+    exists n0 (explicitly n0 = (k + 1)^4 + 1, sufficient without claiming optimality) such that
+    for all n >= n0, ReverseStrategyWins n k Set.univ and IsPPosition n k Set.univ hold.
+    All 8 non-Challenge Lean modules compile with zero sorry, zero native_decide, zero custom
+    axioms, and zero proof warnings, using exclusively Lean 4's three standard axioms
+    [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally contains two sorry stubs
+    as the Palomar comparator audit surface. PermAvoidGame/NonVacuity.lean provides explicit
+    examples at k = 3, n = 257. The converse direction of the static characterization noted in
+    docs/PROOF_v1.md and the finite small-n trap searches in docs/ASTRA_REPORT_v1.md are outside
+    the audited Lean targets. Supplementary Python tests in deliverable/verify_v1.py supply no
+    axioms to Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
