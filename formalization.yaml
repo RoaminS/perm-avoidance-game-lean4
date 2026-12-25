@@ -73,7 +73,7 @@ sources:
       in upstream as of 2026-12-25) proved by this repository.
   - title: "Companion mathematical proof note for perm-avoidance-game-lean4 (docs/PROOF_v1.md)"
     authors: ["Romain Kocupyr"]
-    type: "other"
+    type: "original-proof"
     relationship: "other"
     identifier: "https://github.com/RoaminS/perm-avoidance-game-lean4/blob/main/docs/PROOF_v1.md"
     note: >-
