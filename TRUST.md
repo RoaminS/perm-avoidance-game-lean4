@@ -1,4 +1,4 @@
-# Trusted Computing Base & Verification Notes
+# Trusted Computing Base, Provenance & Verification Notes
 
 ## Audited Statements
 
@@ -17,6 +17,23 @@
 - **Forbidden constructs:** Zero `sorry` outside `Challenge.lean` (which intentionally contains the
   two Palomar challenge stubs), zero `admit`, zero `native_decide`, zero custom `axiom`
   declarations, zero proof warnings.
+
+## Provenance: Human & Automated Roles
+
+- **Romain Kocupyr (human):** designed and configured the pipeline, selected the upstream targets,
+  supervised execution, checked verification artifacts, and submitted the repository; did not
+  manually invent the mathematical argument or write the Lean proof code.
+- **Google Gemini 4 Neon (xhigh, in Antigravity):** performed upstream target scanning, scaffolded
+  the sealed workspace, specialist research prompt (including the static reversal-closed
+  reformulation and Erdős–Szekeres hint), and baseline checks, audited outputs, and packaged the
+  repository metadata.
+- **OpenAI GPT-6.3 Astra (high, in Codex):** autonomously developed the mathematical proof in
+  `docs/PROOF_v1.md`, authored the Lean 4 proof modules (`PermAvoidGame/*.lean`) and finite tests
+  (`deliverable/verify_v1.py`), executed remote Lean compilation/audit via `lean-colab-mcp`, and
+  ran two read-only automated review sessions (`docs/REVIEW_v1.md`).
+- **Uncertainties:** The boundary between prompt-seeded hints and autonomous model discovery cannot
+  be precisely quantified, and whether an independent prior resolution exists in the literature
+  beyond `arXiv:2603.16004` is unknown.
 
 ## Scope & Explicit Non-Claims
 

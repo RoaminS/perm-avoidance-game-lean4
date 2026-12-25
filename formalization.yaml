@@ -6,15 +6,17 @@ project:
   description: >-
     Self-contained conceptual Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files, 667 lines total;
     8 non-Challenge modules with zero sorry, zero native_decide, zero custom axioms, and zero proof
-    warnings) unconditionally proving both open theorems of Henning Ulfarsson's permutation avoidance
-    game (arXiv:2603.16004, Conjecture 2.9) via Arxiv2603_16004.reverse_strategy_wins and
-    Arxiv2603_16004.second_player_wins (canonical unescaped Palomar namespace wrapper for upstream
-    Arxiv.«2603.16004».reverse_strategy_wins and Arxiv.«2603.16004».second_player_wins over the
-    verbatim definitions Contains, moves, IsPPosition, IsNPosition, reversePattern, avoiding, and
+    warnings) proving Ulfarsson's reverse-strategy conjecture (arXiv:2603.16004, Conjecture 2.9)
+    and the second-player win as its consequence, matching the two upstream Lean targets
+    Arxiv.«2603.16004».reverse_strategy_wins and Arxiv.«2603.16004».second_player_wins
+    (exported under the canonical unescaped Palomar namespace Arxiv2603_16004 over the verbatim
+    definitions Contains, moves, IsPPosition, IsNPosition, reversePattern, avoiding, and
     ReverseStrategyWins from google-deepmind/formal-conjectures,
-    FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean).
-    Previous work (Ulfarsson, arXiv:2603.16004) established that the reverse strategy wins for
-    k = 3 and k = 4 once n >= 10, leaving all k >= 5 open. The formal proof here resolves every
+    FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean, marked research open in
+    upstream as of 2026-12-25; whether any independent prior resolution exists in the literature
+    is unknown).
+    Previous work by Ulfarsson (arXiv:2603.16004) established that the reverse strategy wins for
+    k = 3 and k = 4 once n >= 10. The proof formalized here establishes both results for every
     k >= 3 with the explicit sufficient threshold n >= (k + 1)^4 + 1 (without claiming sharpness)
     using no finite lookup tables or pattern classification:
     (1) Reservoir.lean partitions the n > (k + 1)^4 points of any legal witness permutation sigma
@@ -34,6 +36,10 @@ project:
     n >= (k + 1)^4 + 1, and deduces IsPPosition (toP) and second_player_wins;
     (5) NonVacuity.lean exhibits an explicit legal move and certifies both ReverseStrategyWins and
     IsPPosition at k = 3, n = 257.
+    Provenance: the mathematical proof argument and Lean 4 formalization were generated autonomously
+    by OpenAI GPT-6.3 Astra (high, in Codex) operating inside a research pipeline designed,
+    configured, and supervised by Romain Kocupyr, with workspace scaffolding, target scanning, and
+    repository packaging assisted by Google Gemini 4 Neon (in Antigravity).
   authors:
     - "Romain Kocupyr"
   license: "Apache-2.0"
@@ -53,7 +59,8 @@ sources:
     note: >-
       Introduces the permutation avoidance game, proves the reverse strategy wins for k = 3 and
       k = 4 when n >= 10, notes the small-n failure at k = 4, n = 5 (Proposition 2.7), and states
-      Conjecture 2.9 for general k >= 3.
+      Conjecture 2.9 for general k >= 3 (with the second-player win as its consequence). Whether
+      any independent prior resolution exists in the literature after this paper is unknown.
   - title: "Formal Conjectures: Arxiv/2603.16004/PermutationAvoidanceGame.lean"
     authors: ["The Formal Conjectures Authors"]
     type: "software"
@@ -62,16 +69,20 @@ sources:
     license: "Apache-2.0"
     note: >-
       Supplies the verbatim definitions (Contains, moves, IsPPosition, IsNPosition, reversePattern,
-      avoiding, ReverseStrategyWins) and both open theorem statements proved by this repository.
-  - title: "Original proof of Ulfarsson Conjecture 2.9 via minimal exceptional supports (docs/PROOF_v1.md)"
+      avoiding, ReverseStrategyWins) and both upstream Lean theorem targets (marked research open
+      in upstream as of 2026-12-25) proved by this repository.
+  - title: "Companion mathematical proof note for perm-avoidance-game-lean4 (docs/PROOF_v1.md)"
     authors: ["Romain Kocupyr"]
-    type: "original-proof"
+    type: "other"
     relationship: "other"
     identifier: "https://github.com/RoaminS/perm-avoidance-game-lean4/blob/main/docs/PROOF_v1.md"
     note: >-
-      Bundled in docs/ of this repository; gives the self-contained one-page conceptual proof
-      formalized in PermAvoidGame/{Reservoir,Block,Minimal,Game}.lean establishing the sufficient
-      threshold n >= (k + 1)^4 + 1 for every k >= 3.
+      Bundled in docs/ of this repository. The mathematical argument (monotone reservoir in a
+      witness cell and minimal exceptional support over both orientations) and the prose note were
+      generated autonomously by OpenAI GPT-6.3 Astra (high, in Codex) under Romain Kocupyr's
+      direction and pipeline; Romain Kocupyr did not invent the proof manually and has not
+      exhaustively verified whether an equivalent argument already exists elsewhere in the
+      literature (attribution of novelty remains uncertain).
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures"
@@ -88,13 +99,26 @@ automation:
         - "OpenAI GPT-6.3 Astra (high) in Codex"
         - "Google Gemini 4 Neon (xhigh) in Antigravity"
   tool_setup: >-
-    Self-contained Lean 4.36.0 / Mathlib fc4f59e5 proof development, cold project-cache build
-    and comparator verification (audit/lean_audit_result.json: 18,266 Lake jobs, 147.37 s,
-    0/0/0; Colab comparator ran with --inadvisably-no-sandbox because bwrap was absent in the
-    Colab VM, pending Bubblewrap sandboxed verification on Palomar Registry CI), internal review
-    by two separate read-only automated AI reviewer sessions (docs/REVIEW_v1.md, directed by
-    Romain Kocupyr; no external human peer review), and supplementary finite Python tests and
-    guarded mutation checks in deliverable/verify_v1.py.
+    Human vs. automated roles:
+    (1) Romain Kocupyr (human) designed and configured the autonomous research pipeline, selected
+    the upstream Formal Conjectures targets, supervised execution, reviewed audit outputs, and
+    approved submission; he did not manually author the mathematical proof or Lean proof tactics.
+    (2) Google Gemini 4 Neon (xhigh, in Antigravity) scanned google-deepmind/formal-conjectures,
+    prepared the sealed workspace, specialist research prompt (including the static
+    reversal-closed reformulation and Erdős-Szekeres hint), and baseline Python checks, audited
+    the certified artifacts, and assembled repository metadata.
+    (3) OpenAI GPT-6.3 Astra (high, in Codex) autonomously discovered and developed the complete
+    mathematical proof (docs/PROOF_v1.md), wrote all Lean 4 proof modules
+    (PermAvoidGame/{Reservoir,Block,Minimal,Game,NonVacuity}.lean) and finite verification tests
+    (deliverable/verify_v1.py), executed the remote Lean 4.36.0 / Mathlib fc4f59e5 build via
+    lean-colab-mcp (audit/lean_audit_result.json: 18,266 Lake jobs, 147.37 s, 0/0/0; Colab
+    comparator ran with --inadvisably-no-sandbox because bwrap was absent, pending Bubblewrap
+    verification on Palomar Registry CI), and ran two read-only automated review sessions
+    (docs/REVIEW_v1.md; no external human peer review).
+    Attribution uncertainty: because the mathematical argument was produced autonomously by an
+    LLM agent guided by the workspace prompt, the boundary between ideas seeded in the prompt
+    versus generated by the model cannot be cleanly separated, and whether an independent prior
+    resolution exists in the literature is unknown.
 
 review:
   status: "self-assessed"
@@ -113,10 +137,10 @@ scope:
     axioms, and zero proof warnings, using exclusively Lean 4's three standard axioms
     [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally contains two sorry stubs
     as the Palomar comparator audit surface. PermAvoidGame/NonVacuity.lean provides explicit
-    examples at k = 3, n = 257. The converse direction of the static characterization noted in
+    examples at k = 3, n = 257. The informal converse direction of the static characterization in
     docs/PROOF_v1.md and the finite small-n trap searches in docs/ASTRA_REPORT_v1.md are outside
     the audited Lean targets. Supplementary Python tests in deliverable/verify_v1.py supply no
-    axioms to Lean.
+    axioms to Lean. The status of any independent prior resolution in the literature is unknown.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
